@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Valentine & CNY for Jocelyn</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --ios-red: #ff3b30;
+            --cny-gold: #ffd700;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff4d6d 0%, #d00000 100%);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* Container iPhone 14 Pro */
+        .iphone-wrapper {
+            width: 100%;
+            max-width: 393px;
+            height: 100vh; /* Menggunakan vh agar pas di layar */
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.8rem;
+            margin-top: 10px;
+            animation: fadeInDown 1s;
+        }
+
+        /* Gallery Grid */
+        .asset-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        /* Wrapper agar gambar TIDAK TERPOTONG */
+        .img-wrapper {
+            width: 100%;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .img-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .img-card {
+            max-width: 100%;
+            max-height: 100%;
+            /* contain memastikan gambar utuh terlihat */
+            object-fit: contain; 
+            padding: 5px;
+        }
+
+        .btn-trigger {
+            background: white;
+            color: var(--ios-red);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        /* Popup Interaktif */
+        .glass-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-box {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 40px;
+            padding: 30px;
+            width: 90%;
+            max-width: 340px;
+            text-align: center;
+            position: relative;
+            animation: springIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes springIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            object-fit: cover; /* Untuk profil tetap bulat rapi */
+        }
+
+        .btn-option {
+            background: rgba(255, 255, 255, 0.85);
+            color: #b90e0e;
+            border: none;
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 18px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-option:active { transform: scale(0.95); }
+
+        #displayText {
+            min-height: 80px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.15);
+            padding: 15px;
+            border-radius: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .floating-heart {
+            position: absolute;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(110vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="iphone-wrapper">
+        <h1 class="animate__animated animate__heartBeat animate__infinite">Jocelyn</h1>
+        <p>Safe flight to Medan!</p>
+
+        <div class="asset-grid">
+            <div class="img-wrapper"><img src="assets/gojo1.png" class="img-card" alt="Gojo 1"></div>
+            <div class="img-wrapper"><img src="assets/buket1.png" class="img-card" alt="Buket 1"></div>
+            <div class="img-wrapper"><img src="assets/gojo2.jpg" class="img-card" alt="Gojo 2"></div>
+            <div class="img-wrapper"><img src="assets/buket2.jpg" class="img-card" alt="Buket 2"></div>
+        </div>
+
+        <div>
+            <button class="btn-trigger" onclick="openModal()">Klik Disini ✨</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="glass-overlay">
+        <div class="modal-box" id="modalBox">
+            <span class="close-btn" onclick="closeModal()">✕</span>
+            <img src="assets/foto_valentine.jpg" class="profile-img" alt="Valentine Photo">
+            
+            <h5 class="mb-3">Special for You</h5>
+            
+            <button class="btn-option" onclick="updateText('quote')">📜 Quote Cinta</button>
+            <button class="btn-option" onclick="updateText('wish')">💖 Valentine's Wish</button>
+            <button class="btn-option" onclick="updateText('imlek')">🧧 Ucapan Imlek</button>
+            <button class="btn-option" style="background: #ffd700; color: #000;" onclick="updateText('author')">✍️ Penulis</button>
+
+            <div id="displayText">Pilih pesan di atas...</div>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            quote: [
+                "\"I love you to the moon and back, even to Medan!\" ❤️",
+                "\"Gojo might be the strongest, but you are the strongest reason I smile.\"",
+                "\"Jarak itu cuma angka, rasa sayangku ke kamu itu tak terhingga.\""
+            ],
+            wish: "Happy Valentine, Jocelyn! 🥰 Walaupun tanggal 14 nanti kita jauh, semoga kamu tetap merasa disayang ya. Enjoy your time! 🍫🌹",
+            imlek: "Gong Xi Fa Cai Jocelyn! 🧧 Selamat berkumpul sama keluarga di Medan ya. Semoga di tahun baru ini kamu makin sukses, sehat, dan bahagia selalu! 🍊✨",
+            author: "<b>A Secret Well-Wisher</b> ✉️<br><br><small><i>I know things might be heavy lately, but I hope this small gift can bring a smile back to your face. Enjoy your time and be happy</i> ya!</small>"
+        };
+
+        function openModal() {
+            document.getElementById('overlay').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('displayText').innerHTML = "Pilih pesan di atas...";
+        }
+
+        function updateText(type) {
+            const display = document.getElementById('displayText');
+            display.style.opacity = 0;
+            
+            setTimeout(() => {
+                if (type === 'quote') {
+                    const randomQuote = content.quote[Math.floor(Math.random() * content.quote.length)];
+                    display.innerHTML = randomQuote;
+                } else {
+                    display.innerHTML = content[type];
+                }
+                display.style.opacity = 1;
+            }, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
